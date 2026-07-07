@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
+
+  --color-adidas-black: #0A0A0A;
+  --color-adidas-white: #ffffff;
+  --color-adidas-gray: #f5f5f4;
+  --color-adidas-dark-gray: #a8a29e;
+  --color-adidas-blue: #c5a059;
+  
+  --color-brand-beige: #FAF8F5;
+  --color-gold-light: #f3e5ab;
+  --color-gold-primary: #d4af37;
+  --color-gold-dark: #aa7c11;
+  --color-gold-bronze: #8c6c2b;
+
+  --animate-fade-in-up: fade-in-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-in-right: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aa7c11;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-beige);
+  color: var(--color-adidas-black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.5px;
+}
+
+/* Elegant typography class overrides */
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display) !important;
+}
+
+/* Luxury border styles */
+.luxury-border {
+  border: 1px solid #d4af37;
+}
+
+/* Luxury striped gold accents */
+.three-stripes-x {
+  background: linear-gradient(
+    90deg,
+    #d4af37 0%, #d4af37 20%,
+    transparent 20%, transparent 25%,
+    #d4af37 25%, #d4af37 45%,
+    transparent 45%, transparent 50%,
+    #d4af37 50%, #d4af37 70%,
+    transparent 70%
+  );
+  height: 2px;
+  width: 100%;
+  opacity: 0.8;
+}
+
+.three-stripes-y {
+  background: linear-gradient(
+    180deg,
+    #d4af37 0%, #d4af37 20%,
+    transparent 20%, transparent 25%,
+    #d4af37 25%, #d4af37 45%,
+    transparent 45%, transparent 50%,
+    #d4af37 50%, #d4af37 70%,
+    transparent 70%
+  );
+  width: 2px;
+  height: 100%;
+  opacity: 0.8;
+}
+
+/* Gold Gradient text class */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Stark button style converted to elegant luxury black & gold */
+.adidas-btn-black {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #0A0A0A;
+  color: #d4af37;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  padding: 14px 24px;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid #d4af37;
+  border-radius: 0;
+  cursor: pointer;
+}
+.adidas-btn-black:hover {
+  background-color: #d4af37;
+  color: #0A0A0A;
+  border-color: #d4af37;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.adidas-btn-white {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: transparent;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  padding: 14px 24px;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  cursor: pointer;
+}
+.adidas-btn-white:hover {
+  background-color: #ffffff;
+  color: #0A0A0A;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+/* luxury 3D Cards */
+.preserve-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.tilt-card-3d {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.tilt-card-3d:hover {
+  transform: rotateY(6deg) rotateX(3deg) translateY(-6px) translateZ(10px);
+  box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.15);
+  border-color: #d4af37;
+}
+
+.pop-3d {
+  transform: translateZ(25px);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ken Burns background zoom animation */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+.animate-ken-burns {
+  animation: kenburns 6.5s ease-out forwards;
+}
